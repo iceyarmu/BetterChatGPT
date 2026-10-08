@@ -11,28 +11,28 @@ interface ModelConfigBase {
 // 模型配置列表 (使用 as const + satisfies 保留字面量类型并校验结构)
 export const ModelConfigs = [
   {
-    modelName: 'gpt-6-sol',
-    apiName: 'gpt-6-sol',
-    reasoning: 'none',
-    displayName: 'GPT 6 Sol',
+    modelName: 'gpt-6.1-sol',
+    apiName: 'gpt-6.1-sol',
+    reasoning: 'low',
+    displayName: 'GPT 6.1 Sol',
   },
   {
-    modelName: 'gpt-6-sol-thinking',
-    apiName: 'gpt-6-sol',
+    modelName: 'gpt-6.1-sol-thinking',
+    apiName: 'gpt-6.1-sol',
     reasoning: 'high',
-    displayName: 'GPT 6 Sol Thinking',
+    displayName: 'GPT 6.1 Sol Thinking',
   },
   {
-    modelName: 'gpt-6-sol-websearch',
-    apiName: 'gpt-6-sol',
+    modelName: 'gpt-6.1-sol-websearch',
+    apiName: 'gpt-6.1-sol',
     reasoning: 'high',
     webSearch: 'high',
-    displayName: 'GPT 6 Sol Web Search',
+    displayName: 'GPT 6.1 Sol Web Search',
   },
   {
     modelName: 'gpt-6-astra',
-    apiName: 'gpt-6-sol',
-    reasoning: 'none',
+    apiName: 'gpt-6.1-sol',
+    reasoning: 'low',
     displayName: 'GPT 6 Astra',
   },
   {
@@ -110,7 +110,7 @@ export const getAllModelNames = (): ModelOptions[] => {
 };
 
 // 默认模型
-export const defaultModel: ModelOptions = 'gpt-6-sol';
+export const defaultModel: ModelOptions = 'gpt-6.1-sol';
 
 // 自动标题生成使用的模型
 export const defaultTitleModel: ModelOptions = 'gpt-6-luna';
