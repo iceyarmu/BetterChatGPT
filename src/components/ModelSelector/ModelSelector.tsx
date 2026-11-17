@@ -1,44 +1,9 @@
 import React, { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import PopupModal from '@components/PopupModal';
-import { ConfigInterface, ModelOptions } from '@type/chat';
+import { ModelOptions } from '@type/chat';
 import DownChevronArrow from '@icon/DownChevronArrow';
 import { getVisibleModels, getModelConfig } from '@constants/config';
 
-const ConfigMenu = ({
-  setIsModalOpen,
-  config,
-  setConfig,
-}: {
-  setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  config: ConfigInterface;
-  setConfig: (config: ConfigInterface) => void;
-}) => {
-  const [_model, _setModel] = useState<ModelOptions>(config.model);
-  const { t } = useTranslation('model');
-
-  const handleConfirm = () => {
-    setConfig({
-      model: _model,
-    });
-    setIsModalOpen(false);
-  };
-
-  return (
-    <PopupModal
-      title={t('configuration') as string}
-      setIsModalOpen={setIsModalOpen}
-      handleConfirm={handleConfirm}
-      handleClickBackdrop={handleConfirm}
-    >
-      <div className='p-6 border-b border-gray-200 dark:border-gray-600'>
-        <ModelSelector _model={_model} _setModel={_setModel} />
-      </div>
-    </PopupModal>
-  );
-};
-
-export const ModelSelector = ({
+const ModelSelector = ({
   _model,
   _setModel,
 }: {
@@ -88,4 +53,4 @@ export const ModelSelector = ({
   );
 };
 
-export default ConfigMenu;
+export default ModelSelector;

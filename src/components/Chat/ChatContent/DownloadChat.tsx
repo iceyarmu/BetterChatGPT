@@ -6,11 +6,9 @@ import {
   chatToMarkdown,
   downloadImg,
   downloadMarkdown,
-  // downloadPDF,
   htmlToImg,
 } from '@utils/chat';
 import ImageIcon from '@icon/ImageIcon';
-import PdfIcon from '@icon/PdfIcon';
 import MarkdownIcon from '@icon/MarkdownIcon';
 import JsonIcon from '@icon/JsonIcon';
 
@@ -60,28 +58,6 @@ const DownloadChat = React.memo(
                 <ImageIcon />
                 Image
               </button>
-              {/* <button
-                className='btn btn-neutral gap-2'
-                onClick={async () => {
-                  if (saveRef && saveRef.current) {
-                    const imgData = await htmlToImg(saveRef.current);
-                    downloadPDF(
-                      imgData,
-                      useStore.getState().theme,
-                      `${
-                        useStore
-                          .getState()
-                          .chats?.[
-                            useStore.getState().currentChatIndex
-                          ].title.trim() ?? 'download'
-                      }.pdf`
-                    );
-                  }
-                }}
-              >
-                <PdfIcon />
-                PDF
-              </button> */}
               <button
                 className='btn btn-neutral gap-2'
                 aria-label='markdown'

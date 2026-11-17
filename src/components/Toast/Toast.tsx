@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import useStore from '@store/store';
 
 export type ToastStatus = 'success' | 'error' | 'warning';

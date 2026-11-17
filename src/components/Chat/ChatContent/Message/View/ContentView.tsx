@@ -127,7 +127,6 @@ const ContentView = memo(
     const lastMessageIndex = useStore((state) =>
       state.chats ? state.chats[state.currentChatIndex].messages.length - 1 : 0
     );
-    const inlineLatex = useStore((state) => state.inlineLatex);
     const markdownMode = useStore((state) => state.markdownMode);
     const generating = useStore((state) => state.generating);
 
@@ -198,7 +197,7 @@ const ContentView = memo(
             <ReactMarkdown
               remarkPlugins={[
                 remarkGfm,
-                [remarkMath, { singleDollarTextMath: inlineLatex }],
+                [remarkMath, { singleDollarTextMath: false }],
               ]}
               rehypePlugins={[
                 rehypeKatex,

@@ -1,4 +1,4 @@
-import { EventSourceData, ResponsesStreamEvent, ParsedStreamData, ChatCompletionsStreamEvent } from '@type/api';
+import { ResponsesStreamEvent, ParsedStreamData, ChatCompletionsStreamEvent } from '@type/api';
 
 // 将 Responses API 事件转换为统一格式
 const convertToUnifiedFormat = (event: ResponsesStreamEvent): ParsedStreamData | null => {

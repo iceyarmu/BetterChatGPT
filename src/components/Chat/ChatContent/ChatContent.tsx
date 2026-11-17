@@ -1,11 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import ScrollToBottom from 'react-scroll-to-bottom';
 import useStore from '@store/store';
 
 import ScrollToBottomButton from './ScrollToBottomButton';
 import ChatTitle from './ChatTitle';
 import Message from './Message';
-import NewMessageButton from './Message/NewMessageButton';
 import CrossIcon from '@icon/CrossIcon';
 
 import useSubmit from '@hooks/useSubmit';
@@ -13,7 +12,6 @@ import DownloadChat from './DownloadChat';
 import CloneChat from './CloneChat';
 
 const ChatContent = () => {
-  const inputRole = useStore((state) => state.inputRole);
   const setError = useStore((state) => state.setError);
   const messages = useStore((state) =>
     state.chats &&
@@ -31,7 +29,6 @@ const ChatContent = () => {
       ? state.chats[state.currentChatIndex].messages.length
       : 0
   );
-  const advancedMode = false;//useStore((state) => state.advancedMode);
   const generating = useStore.getState().generating;
   const hideSideMenu = useStore((state) => state.hideSideMenu);
 
@@ -59,26 +56,23 @@ const ChatContent = () => {
             ref={saveRef}
           >
             <ChatTitle />
-            {!generating && advancedMode && messages?.length === 0 && (
-              <NewMessageButton messageIndex={-1} />
-            )}
-            {messages?.map((message, index) => (
-              (advancedMode || index !== 0 || message.role !== 'system') && (
-                <React.Fragment key={index}>
+            {messages?.map(
+              (message, index) =>
+                // 首条 system 消息不在对话中展示
+                (index !== 0 || message.role !== 'system') && (
                   <Message
+                    key={index}
                     role={message.role}
                     content={message.content}
                     reasoning={message.reasoning}
                     messageIndex={index}
                   />
-                  {!generating && advancedMode && <NewMessageButton messageIndex={index} />}
-                </React.Fragment>
-              )
-            ))}
+                )
+            )}
           </div>
 
           <Message
-            role={inputRole}
+            role='user'
             content=''
             messageIndex={stickyIndex}
             sticky

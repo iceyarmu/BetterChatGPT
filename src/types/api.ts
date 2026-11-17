@@ -72,8 +72,6 @@ export interface ParsedStreamData {
   error?: string;
 }
 
-export type EventSourceData = ResponsesStreamEvent | ParsedStreamData | '[DONE]';
-
 // ========== Chat Completions API Types ==========
 
 // Chat Completions 流式事件

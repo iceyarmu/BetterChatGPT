@@ -3,7 +3,7 @@ import useStore from '@store/store';
 import { useTranslation } from 'react-i18next';
 
 import PopupModal from '@components/PopupModal';
-import { ModelSelector } from '@components/ConfigMenu/ConfigMenu';
+import ModelSelector from '@components/ModelSelector';
 
 import { ModelOptions } from '@type/chat';
 import { _defaultChatConfig, _defaultSystemMessage } from '@constants/chat';

@@ -4,12 +4,8 @@ import {
   Folder,
   FolderCollection,
   LocalStorageInterfaceV0ToV1,
-  LocalStorageInterfaceV1ToV2,
-  LocalStorageInterfaceV2ToV3,
   LocalStorageInterfaceV3ToV4,
   LocalStorageInterfaceV4ToV5,
-  LocalStorageInterfaceV5ToV6,
-  LocalStorageInterfaceV6ToV7,
   LocalStorageInterfaceV7oV8,
 } from '@type/chat';
 import {
@@ -17,7 +13,6 @@ import {
   defaultModel,
   modelOptions,
 } from '@constants/chat';
-import { officialAPIEndpoint } from '@constants/auth';
 import defaultPrompts from '@constants/prompt';
 import { StoreState } from './store';
 
@@ -26,18 +21,6 @@ export const migrateV0 = (persistedState: LocalStorageInterfaceV0ToV1) => {
     chat.titleSet = false;
     if (!chat.config) chat.config = { ..._defaultChatConfig };
   });
-};
-
-export const migrateV1 = (persistedState: LocalStorageInterfaceV1ToV2) => {
-  if (persistedState.apiFree) {
-    persistedState.apiEndpoint = persistedState.apiFreeEndpoint;
-  } else {
-    persistedState.apiEndpoint = officialAPIEndpoint;
-  }
-};
-
-export const migrateV2 = (persistedState: LocalStorageInterfaceV2ToV3) => {
-  persistedState.autoTitle = false;
 };
 
 export const migrateV3 = (persistedState: LocalStorageInterfaceV3ToV4) => {
@@ -51,21 +34,6 @@ export const migrateV4 = (persistedState: LocalStorageInterfaceV4ToV5) => {
       model: defaultModel,
     };
   });
-};
-
-export const migrateV5 = (persistedState: LocalStorageInterfaceV5ToV6) => {
-  // Previously set max_tokens, now removed
-};
-
-export const migrateV6 = (persistedState: LocalStorageInterfaceV6ToV7) => {
-  if (
-    persistedState.apiEndpoint ===
-    'https://sharegpt.churchless.tech/share/v1/chat'
-  ) {
-    persistedState.apiEndpoint = 'https://chatgpt-api.shn.hk/v1/';
-  }
-  if (!persistedState.apiKey || persistedState.apiKey.length === 0)
-    persistedState.apiKey = '';
 };
 
 export const migrateV7 = (persistedState: LocalStorageInterfaceV7oV8) => {
@@ -96,14 +64,10 @@ export const migrateV7 = (persistedState: LocalStorageInterfaceV7oV8) => {
 
 export const migrateV8 = (persistedState: LocalStorageInterfaceV7oV8) => {
   persistedState.theme = 'light';
-  persistedState.autoTitle = true;
 };
 
 export const migrateV10 = (persistedState: LocalStorageInterfaceV7oV8) => {
   persistedState.defaultChatConfig.model = defaultModel;
-};
-
-export const migrateV12 = (persistedState: LocalStorageInterfaceV7oV8) => {
 };
 
 export const migrateV13 = (persistedState: LocalStorageInterfaceV7oV8) => {

@@ -1,4 +1,3 @@
-import React from 'react';
 
 import useStore from '@store/store';
 import PlusIcon from '@icon/PlusIcon';

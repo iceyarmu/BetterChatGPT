@@ -28,11 +28,9 @@ const extractResponseContent = (data: ResponsesApiResponse): { content: string; 
 };
 
 export const getChatCompletion = async (
-  _endpoint: string,
   messages: MessageInterface[],
   config: ConfigInterface,
-  apiKey?: string,
-  customHeaders?: Record<string, string>
+  apiKey?: string
 ) => {
   const modelConfig = getModelConfig(config.model);
   const model = modelConfig?.apiName || config.model;
@@ -40,7 +38,6 @@ export const getChatCompletion = async (
 
   const headers: HeadersInit = {
     'Content-Type': 'application/json',
-    ...customHeaders,
   };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
 
@@ -94,11 +91,9 @@ export const getChatCompletion = async (
 };
 
 export const getChatCompletionStream = async (
-  _endpoint: string,
   messages: MessageInterface[],
   config: ConfigInterface,
-  apiKey?: string,
-  customHeaders?: Record<string, string>
+  apiKey?: string
 ) => {
   const modelConfig = getModelConfig(config.model);
   const model = modelConfig?.apiName || config.model;
@@ -106,7 +101,6 @@ export const getChatCompletionStream = async (
 
   const headers: HeadersInit = {
     'Content-Type': 'application/json',
-    ...customHeaders,
   };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
 

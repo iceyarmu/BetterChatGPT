@@ -1,4 +1,3 @@
-import React from 'react';
 import useStore from '@store/store';
 import { useTranslation } from 'react-i18next';
 import { ChatInterface, MessageInterface } from '@type/chat';
@@ -8,15 +7,13 @@ import { parseEventSource, parseCompletionsEventSource } from '@api/helper';
 import { limitMessages } from '@utils/messageUtils';
 import { _defaultChatConfig } from '@constants/chat';
 import { defaultTitleModel, getModelConfig } from '@constants/config';
-import { responsesAPIEndpoint, defaultAPIKey } from '@constants/auth';
+import { defaultAPIKey } from '@constants/auth';
 import useNotification from '@hooks/useNotification';
 
 const useSubmit = () => {
-  const { t, i18n } = useTranslation('api');
-  const { t: tMain } = useTranslation();
+  const { t, i18n } = useTranslation();
   const error = useStore((state) => state.error);
   const setError = useStore((state) => state.setError);
-  const apiEndpoint = responsesAPIEndpoint;  // 仅作为占位符，实际端点由模型配置决定
   const apiKey = defaultAPIKey;
   const setGenerating = useStore((state) => state.setGenerating);
   const generating = useStore((state) => state.generating);
@@ -32,7 +29,6 @@ const useSubmit = () => {
 
     // getChatCompletion 现在返回 { content, reasoning }
     const result = await getChatCompletion(
-      apiEndpoint,
       message,
       config,
       apiKey || undefined
@@ -65,7 +61,6 @@ const useSubmit = () => {
 
       // 获取流式响应
       stream = await getChatCompletionStream(
-        apiEndpoint,
         messages,
         chats[currentChatIndex].config,
         apiKey || undefined
@@ -144,11 +139,7 @@ const useSubmit = () => {
 
       // generate title for new chats
       const currChats = useStore.getState().chats;
-      if (
-        useStore.getState().autoTitle &&
-        currChats &&
-        !currChats[currentChatIndex]?.titleSet
-      ) {
+      if (currChats && !currChats[currentChatIndex]?.titleSet) {
         const messages_length = currChats[currentChatIndex].messages.length;
         let assistant_message =
           currChats[currentChatIndex].messages[messages_length - 1].content;
@@ -181,7 +172,7 @@ const useSubmit = () => {
 
       // Send notification if page is not visible
       const finalChats = useStore.getState().chats;
-      const finalTitle = finalChats?.[currentChatIndex]?.title || (tMain('newChat') as string);
+      const finalTitle = finalChats?.[currentChatIndex]?.title || (t('newChat') as string);
 
       if (useStore.getState().notificationEnabled && document.hidden) {
         // Get content preview (first 100 characters, remove line breaks)

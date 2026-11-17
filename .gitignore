@@ -23,8 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-release/
-
 .env
 yarn.lock
 package-lock.json

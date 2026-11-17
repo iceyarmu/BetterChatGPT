@@ -22,7 +22,6 @@ const EditView = ({
   messageIndex: number;
   sticky?: boolean;
 }) => {
-  const inputRole = useStore((state) => state.inputRole);
   const setChats = useStore((state) => state.setChats);
   const currentChatIndex = useStore((state) => state.currentChatIndex);
 
@@ -78,7 +77,7 @@ const EditView = ({
     );
     const updatedMessages = updatedChats[currentChatIndex].messages;
     if (sticky) {
-      updatedMessages.push({ role: inputRole, content: _content });
+      updatedMessages.push({ role: 'user', content: _content });
       _setContent('');
       localStorage.removeItem(DRAFT_STORAGE_KEY);
       resetTextAreaHeight();
@@ -98,7 +97,7 @@ const EditView = ({
     const updatedMessages = updatedChats[currentChatIndex].messages;
     if (sticky) {
       if (_content !== '') {
-        updatedMessages.push({ role: inputRole, content: _content });
+        updatedMessages.push({ role: 'user', content: _content });
       }
       _setContent('');
       localStorage.removeItem(DRAFT_STORAGE_KEY);
@@ -197,7 +196,6 @@ const EditViewButtons = memo(
   }) => {
     const { t } = useTranslation();
     const generating = useStore.getState().generating;
-    const advancedMode = false;//useStore((state) => state.advancedMode);
 
     return (
       <div className='flex'>
